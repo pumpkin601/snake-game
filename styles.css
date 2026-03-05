@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --panel: #ffffff;
+  --text: #1d1d1f;
+  --muted: #666;
+  --border: #d7d7dc;
+  --snake: #2f7a46;
+  --food: #d04836;
+  --grid: #e9e9ee;
+  --focus: #2f5bd1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.game-shell {
+  width: min(92vw, 460px);
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.hud p {
+  margin: 0;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f7f7fa;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.touch-controls {
+  display: none;
+  width: 208px;
+  margin: 0 auto 14px;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 8px;
+}
+
+.touch-btn {
+  padding: 0;
+}
+
+.touch-btn.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-btn.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-btn.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.touch-btn.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+@media (max-width: 768px) {
+  .touch-controls {
+    display: grid;
+  }
+}
